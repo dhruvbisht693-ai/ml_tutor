@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ML Mastery — 30-Day Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#00e5a0;--g2:#00b37d;--g3:#007a55;--gd:#001a12;
+  --am:#f5a623;--am2:#e8940f;--co:#ff6b47;--pu:#a78bfa;
+  --bl:#60a5fa;--pi:#f472b6;
+  --bg:#080c0a;--bg2:#0d1210;--bg3:#121a17;--bg4:#1a2420;
+  --bd:rgba(0,229,160,0.08);--bd2:rgba(0,229,160,0.18);--bd3:rgba(0,229,160,0.35);
+  --tx:#e8f0ec;--tx2:#7a9990;--tx3:#3d5a50;
+  --mono:'Space Mono',monospace;--syne:'Syne',sans-serif;--sans:'DM Sans',sans-serif;
+  --r:14px;--rs:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:99px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,160,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,160,0.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh;position:relative;z-index:1}
+
+/* SIDEBAR */
+.sidebar{background:var(--bg2);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.75rem 1.25rem 1.25rem;gap:0}
+.logo{font-family:var(--syne);font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--g),var(--bl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px}
+.logo-sub{font-size:11px;color:var(--tx3);font-family:var(--mono);margin-top:2px;margin-bottom:1.5rem}
+.xp-section{background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);padding:1rem;margin-bottom:1rem}
+.xp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.xp-level{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--g);background:rgba(0,229,160,0.1);border:1px solid var(--bd2);padding:3px 8px;border-radius:20px}
+.xp-pts{font-family:var(--mono);font-size:11px;color:var(--tx2)}
+.xp-bar-wrap{background:var(--bg4);border-radius:99px;height:6px;overflow:hidden}
+.xp-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g2),var(--g),#7fffd4);transition:width 0.8s cubic-bezier(.34,1.56,.64,1);position:relative}
+.xp-bar-fill::after{content:'';position:absolute;top:0;right:0;bottom:0;width:20px;background:rgba(255,255,255,0.35);border-radius:99px;animation:shimmer 1.8s infinite}
+@keyframes shimmer{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.circle-wrap{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);padding:1rem}
+.circle-progress{width:80px;height:80px;flex-shrink:0;position:relative}
+.circle-progress svg{transform:rotate(-90deg)}
+.c-bg{fill:none;stroke:var(--bg4);stroke-width:7}
+.c-fill{fill:none;stroke:url(#gGrad);stroke-width:7;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220;transition:stroke-dashoffset 0.8s cubic-bezier(.34,1.56,.64,1)}
+.circle-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cpct{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--tx);line-height:1}
+.clbl{font-size:9px;color:var(--tx2);margin-top:1px}
+.circle-info{flex:1}
+.ci-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.ci-lbl{font-size:11px;color:var(--tx2)}
+.ci-val{font-family:var(--mono);font-size:12px;font-weight:700}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:1rem}
+.sbox{background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rs);padding:0.6rem 0.75rem;text-align:center;position:relative;overflow:hidden;transition:transform 0.2s,border-color 0.2s}
+.sbox::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--glow,transparent) 0%,transparent 70%);pointer-events:none}
+.sbox:hover{transform:translateY(-2px);border-color:var(--bd2)}
+.sbox .n{font-family:var(--mono);font-size:20px;font-weight:700;line-height:1}
+.sbox .l{font-size:10px;color:var(--tx2);margin-top:3px}
+.sbox.sg{--glow:rgba(0,229,160,0.15)}.sbox.sg .n{color:var(--g)}
+.sbox.sa{--glow:rgba(245,166,35,0.15)}.sbox.sa .n{color:var(--am)}
+.sbox.sc{--glow:rgba(255,107,71,0.15)}.sbox.sc .n{color:var(--co)}
+.sbox.sp{--glow:rgba(167,139,250,0.15)}.sbox.sp .n{color:var(--pu)}
+.pop{animation:popNum 0.4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popNum{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.sec-label{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.heatmap{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:1rem}
+.hm-cell{width:18px;height:18px;border-radius:4px;cursor:default;position:relative;transition:transform 0.15s}
+.hm-cell:hover{transform:scale(1.3);z-index:10}
+.hm-tt{display:none;position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);background:var(--bg4);border:1px solid var(--bd2);border-radius:6px;padding:3px 7px;font-size:10px;white-space:nowrap;color:var(--tx);z-index:100;pointer-events:none;font-family:var(--mono)}
+.hm-cell:hover .hm-tt{display:block}
+.hm-empty{background:var(--bg4);border:1px solid var(--bd)}
+.hm-partial{background:rgba(0,229,160,0.18);border:1px solid rgba(0,229,160,0.3)}
+.hm-done{background:var(--g2);box-shadow:0 0 6px rgba(0,229,160,0.4)}
+.hm-today{background:var(--am);box-shadow:0 0 8px rgba(245,166,35,0.5);animation:tpulse 2s infinite}
+@keyframes tpulse{0%,100%{box-shadow:0 0 6px rgba(245,166,35,0.5)}50%{box-shadow:0 0 16px rgba(245,166,35,0.8)}}
+.phase-nav{margin-bottom:1rem}
+.pnav-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--rs);cursor:pointer;transition:background 0.15s;margin-bottom:2px;text-decoration:none;color:inherit}
+.pnav-item:hover{background:var(--bg3)}
+.pnav-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pnav-name{font-size:12px;color:var(--tx2);flex:1}
+.pnav-pct{font-family:var(--mono);font-size:10px;font-weight:700}
+.sbtn-group{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:1rem}
+.sbtn{width:100%;border:none;border-radius:var(--rs);padding:0.65rem;font-size:13px;font-weight:500;font-family:var(--sans);cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;letter-spacing:0.2px}
+.sbtn:active{transform:scale(0.97)}
+.sbtn-primary{background:linear-gradient(135deg,var(--g2),var(--g));color:#000;font-weight:700;font-family:var(--syne)}
+.sbtn-primary:hover{box-shadow:0 0 24px rgba(0,229,160,0.4);filter:brightness(1.05)}
+.sbtn-ghost{background:var(--bg3);color:var(--tx2);border:1px solid var(--bd2)}
+.sbtn-ghost:hover{background:var(--bg4);border-color:var(--bd3)}
+
+/* MAIN */
+.main{padding:2rem 2rem 5rem;overflow-y:auto;max-height:100vh}
+.hero{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--bd)}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.hero h1{font-family:var(--syne);font-size:28px;font-weight:800;line-height:1.1}
+.hero h1 .hl{background:linear-gradient(135deg,var(--g),var(--bl));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:13px;color:var(--tx2);margin-top:4px}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.hbadge{font-family:var(--mono);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid;letter-spacing:0.3px}
+.hb-g{background:rgba(0,229,160,0.08);color:var(--g);border-color:rgba(0,229,160,0.25)}
+.hb-a{background:rgba(245,166,35,0.08);color:var(--am);border-color:rgba(245,166,35,0.25)}
+.hb-b{background:rgba(96,165,250,0.08);color:var(--bl);border-color:rgba(96,165,250,0.25)}
+.today-banner{background:linear-gradient(135deg,rgba(245,166,35,0.07),rgba(245,166,35,0.02));border:1px solid rgba(245,166,35,0.2);border-radius:var(--r);padding:0.9rem 1.1rem;margin-bottom:2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.tb-dot{width:10px;height:10px;border-radius:50%;background:var(--am);flex-shrink:0;animation:tpulse 2s infinite}
+.tb-text{flex:1}
+.tb-text strong{font-size:14px;font-weight:500;color:var(--am)}
+.tb-text span{font-size:12px;color:var(--tx2);display:block;margin-top:1px}
+.tb-btn{background:var(--am);color:#000;border:none;border-radius:var(--rs);padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--syne);transition:all 0.2s;white-space:nowrap}
+.tb-btn:hover{background:var(--am2);box-shadow:0 0 16px rgba(245,166,35,0.4);transform:scale(1.03)}
+.tb-btn:active{transform:scale(0.97)}
+.phase-section{margin-bottom:2.5rem;animation:fadeUp 0.4s ease both}
+.phase-section:nth-child(1){animation-delay:.05s}.phase-section:nth-child(2){animation-delay:.10s}
+.phase-section:nth-child(3){animation-delay:.15s}.phase-section:nth-child(4){animation-delay:.20s}
+.phase-section:nth-child(5){animation-delay:.25s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.phase-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--bd)}
+.ph-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ph-name{font-family:var(--syne);font-size:13px;font-weight:700;color:var(--tx);flex:1}
+.ph-bar-wrap{width:80px;background:var(--bg4);border-radius:99px;height:4px;overflow:hidden}
+.ph-bar{height:100%;border-radius:99px;transition:width 0.6s ease}
+.ph-pct{font-family:var(--mono);font-size:11px;font-weight:700;min-width:35px;text-align:right}
+
+/* DAY CARDS */
+.day-card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:10px;overflow:hidden;transition:border-color 0.2s,box-shadow 0.2s,transform 0.2s}
+.day-card:not(.is-locked):hover{border-color:var(--bd2);transform:translateX(4px)}
+.day-card.is-today{border-color:rgba(245,166,35,0.4);box-shadow:0 0 24px rgba(245,166,35,0.07)}
+.day-card.is-done{border-color:rgba(0,229,160,0.3);box-shadow:0 0 16px rgba(0,229,160,0.05)}
+.day-card.is-locked{opacity:0.35;pointer-events:none}
+.day-card.card-pop{animation:cardPop 0.5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cardPop{0%{transform:scale(0.99) translateX(0)}50%{transform:scale(1.015) translateX(4px)}100%{transform:scale(1) translateX(4px)}}
+.pstripe{height:3px;background:var(--bg4)}
+.pstripe-fill{height:100%;border-radius:0 2px 2px 0;transition:width 0.5s cubic-bezier(.34,1.56,.64,1)}
+.day-hdr{display:flex;align-items:center;gap:12px;padding:0.9rem 1.1rem;cursor:pointer;user-select:none}
+.dnbadge{font-family:var(--mono);font-size:10px;font-weight:700;width:36px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--bg4);color:var(--tx3);border:1px solid var(--bd);transition:all 0.2s}
+.day-card.is-today .dnbadge{background:rgba(245,166,35,0.15);color:var(--am);border-color:rgba(245,166,35,0.3)}
+.day-card.is-done .dnbadge{background:rgba(0,229,160,0.12);color:var(--g);border-color:rgba(0,229,160,0.25)}
+.dtw{flex:1;min-width:0}
+.dtw strong{font-size:14px;font-weight:500;display:block;color:var(--tx)}
+.dtw em{font-style:normal;font-size:11px;color:var(--tx2)}
+.day-meta{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.dpct{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--tx3)}
+.dpct.lit{color:var(--g)}
+.pill{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:0.2px;white-space:nowrap;border:1px solid}
+.p-done{background:rgba(0,229,160,0.1);color:var(--g);border-color:rgba(0,229,160,0.25)}
+.p-today{background:rgba(245,166,35,0.1);color:var(--am);border-color:rgba(245,166,35,0.25)}
+.p-open{background:var(--bg3);color:var(--tx2);border-color:var(--bd2)}
+.p-lock{background:var(--bg3);color:var(--tx3);border-color:var(--bd)}
+.chevron{width:14px;height:14px;color:var(--tx3);transition:transform 0.25s;flex-shrink:0}
+.day-card.open .chevron{transform:rotate(180deg)}
+.day-body{max-height:0;overflow:hidden;transition:max-height 0.35s cubic-bezier(.4,0,.2,1)}
+.day-card.open .day-body{max-height:800px}
+.day-body-in{padding:0 1.1rem 1rem}
+.task-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.task-item{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;transition:background 0.15s;cursor:pointer}
+.task-item:hover{background:var(--bg3)}
+.task-item:hover .chkbox:not(.on){border-color:var(--g);background:rgba(0,229,160,0.05)}
+.chkbox{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--bd2);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;cursor:pointer}
+.chkbox.on{background:var(--g);border-color:var(--g);animation:checkPop 0.35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes checkPop{0%{transform:scale(0.5)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+.chkbox.on::after{content:'';width:5px;height:9px;border-right:2.5px solid #000;border-bottom:2.5px solid #000;transform:rotate(45deg) translate(-1px,-1px);display:block}
+.task-txt{flex:1;font-size:13px;color:var(--tx);transition:color 0.2s,text-decoration 0.2s}
+.task-txt.x{text-decoration:line-through;color:var(--tx3)}
+.ttag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px;letter-spacing:0.3px;flex-shrink:0}
+.tt-theory{background:rgba(167,139,250,0.12);color:#c4b5fd}
+.tt-code{background:rgba(0,229,160,0.1);color:var(--g)}
+.tt-practice{background:rgba(245,166,35,0.1);color:var(--am)}
+.tt-project{background:rgba(255,107,71,0.1);color:#ff9980}
+.done-banner{background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.18);border-radius:8px;padding:8px 12px;margin-top:8px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--g);font-family:var(--mono)}
+
+/* TOAST */
+.xp-toast{position:fixed;bottom:28px;right:28px;background:var(--bg3);border:1px solid var(--bd3);border-radius:var(--r);padding:10px 16px;z-index:9999;transform:translateY(80px);opacity:0;transition:all 0.4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;min-width:140px}
+.xp-toast.show{transform:translateY(0);opacity:1}
+.xp-toast .xt-xp{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--g);display:block;line-height:1}
+.xp-toast .xt-lbl{font-size:11px;color:var(--tx2);margin-top:2px;display:block}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9997;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(6px)}
+.modal-ov.show{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--bd3);border-radius:20px;padding:2rem;text-align:center;max-width:360px;width:90%;transform:scale(0.85);transition:transform 0.4s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+.modal::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,229,160,0.08),transparent 60%);pointer-events:none}
+.modal-ov.show .modal{transform:scale(1)}
+.m-icon{font-size:52px;margin-bottom:1rem;display:block}
+.modal h2{font-family:var(--syne);font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--g),var(--bl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.5rem}
+.modal p{font-size:13px;color:var(--tx2);margin-bottom:1.25rem;line-height:1.6}
+.m-xp{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--g);display:block;margin-bottom:1.5rem;text-shadow:0 0 20px rgba(0,229,160,0.4)}
+.m-btn{background:linear-gradient(135deg,var(--g2),var(--g));color:#000;border:none;border-radius:var(--rs);padding:11px 32px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--syne);transition:all 0.2s;letter-spacing:0.3px}
+.m-btn:hover{box-shadow:0 0 28px rgba(0,229,160,0.5);transform:scale(1.04)}
+.m-btn:active{transform:scale(0.97)}
+
+/* GLOW FLASH */
+.gf{animation:gf 0.5s ease forwards}
+@keyframes gf{0%{box-shadow:0 0 0 rgba(0,229,160,0)}60%{box-shadow:0 0 32px rgba(0,229,160,0.35)}100%{box-shadow:none}}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--bd);padding:1.25rem 1rem}
+  .main{padding:1.25rem 1rem 3rem;max-height:none}
+  .hero h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="cfc" style="position:fixed;inset:0;pointer-events:none;z-index:9998"></canvas>
+
+<div class="modal-ov" id="modal">
+  <div class="modal">
+    <span class="m-icon" id="m-icon">🏆</span>
+    <h2 id="m-title">Day Complete!</h2>
+    <p id="m-msg">You crushed all tasks. Keep going!</p>
+    <span class="m-xp" id="m-xp">+100 XP</span>
+    <button class="m-btn" onclick="closeModal()">Continue →</button>
+  </div>
+</div>
+
+<div class="xp-toast" id="toast">
+  <span class="xt-xp" id="t-xp">+25 XP</span>
+  <span class="xt-lbl" id="t-lbl">task complete</span>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">ML_MASTERY</div>
+  <div class="logo-sub">// 30-day implementation roadmap</div>
+
+  <div class="xp-section">
+    <div class="xp-top">
+      <span class="xp-level" id="xpLvl">LVL 1 — Beginner</span>
+      <span class="xp-pts" id="xpPts">0 / 500 XP</span>
+    </div>
+    <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpBar" style="width:0%"></div></div>
+  </div>
+
+  <div class="circle-wrap">
+    <div class="circle-progress">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <defs>
+          <linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00b37d"/><stop offset="100%" stop-color="#00e5a0"/>
+          </linearGradient>
+        </defs>
+        <circle class="c-bg" cx="40" cy="40" r="35"/>
+        <circle class="c-fill" id="cFill" cx="40" cy="40" r="35"/>
+      </svg>
+      <div class="circle-label">
+        <span class="cpct" id="oPct">0%</span>
+        <span class="clbl">done</span>
+      </div>
+    </div>
+    <div class="circle-info">
+      <div class="ci-item"><span class="ci-lbl">Tasks done</span><span class="ci-val" style="color:var(--g)" id="ciD">0</span></div>
+      <div class="ci-item"><span class="ci-lbl">Tasks left</span><span class="ci-val" style="color:var(--am)" id="ciL">0</span></div>
+      <div class="ci-item"><span class="ci-lbl">Days done</span><span class="ci-val" style="color:var(--pu)" id="ciDy">0/30</span></div>
+      <div class="ci-item"><span class="ci-lbl">Streak 🔥</span><span class="ci-val" style="color:var(--co)" id="ciS">0</span></div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="sbox sg"><div class="n" id="sD">0</div><div class="l">tasks done</div></div>
+    <div class="sbox sa"><div class="n" id="sL">0</div><div class="l">remaining</div></div>
+    <div class="sbox sc"><div class="n" id="sDy">30</div><div class="l">days left</div></div>
+    <div class="sbox sp"><div class="n" id="sSt">0</div><div class="l">🔥 streak</div></div>
+  </div>
+
+  <div class="sec-label">Activity heatmap</div>
+  <div class="heatmap" id="heatmap"></div>
+
+  <div class="sec-label">Phases</div>
+  <nav class="phase-nav" id="phaseNav"></nav>
+
+  <div class="sbtn-group">
+    <button class="sbtn sbtn-primary" onclick="jumpToday()">⚡ Jump to Today</button>
+    <button class="sbtn sbtn-ghost" onclick="advanceDay()">→ Next Day (testing)</button>
+    <button class="sbtn sbtn-ghost" onclick="resetAll()" style="color:var(--co);border-color:rgba(255,107,71,0.2)">↺ Reset Progress</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>Machine Learning <span class="hl">Mastery</span></h1>
+        <p>Andrew Ng theory → NumPy scratch → sklearn → Kaggle champion. One day at a time.</p>
+      </div>
+      <div class="hero-badges">
+        <span class="hbadge hb-g" id="hb1">Phase 1</span>
+        <span class="hbadge hb-a" id="hb2">Day 1 Active</span>
+        <span class="hbadge hb-b">30 Days Total</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="today-banner">
+    <div class="tb-dot"></div>
+    <div class="tb-text">
+      <strong id="tbTitle">Day 1 — Linear Regression: Theory & Setup</strong>
+      <span id="tbSub">0 of 4 tasks complete · Start your first task below</span>
+    </div>
+    <button class="tb-btn" onclick="jumpToday()">Start ↓</button>
+  </div>
+
+  <div id="courseContainer"></div>
+</main>
+</div>
+
+<script>
+const phases=[
+  {id:"p1",name:"Phase 1 — Regression",color:"#00e5a0",days:[
+    {day:1,title:"Linear Regression — Theory & Setup",topic:"Supervised Learning",tasks:[
+      {id:"1a",text:"Review: cost function J(w,b) intuition",tag:"theory"},
+      {id:"1b",text:"Set up NumPy environment & dummy dataset",tag:"code"},
+      {id:"1c",text:"Write predict(X, w, b) function",tag:"code"},
+      {id:"1d",text:"Compute MSE loss manually",tag:"code"},
+    ]},
+    {day:2,title:"Linear Regression — Gradient Descent",topic:"Optimization",tasks:[
+      {id:"2a",text:"Derive gradient formulas (∂J/∂w, ∂J/∂b)",tag:"theory"},
+      {id:"2b",text:"Implement gradient_descent() loop",tag:"code"},
+      {id:"2c",text:"Plot loss curve over iterations",tag:"code"},
+      {id:"2d",text:"Practice: tune learning rate α",tag:"practice"},
+    ]},
+    {day:3,title:"Linear Regression — Vectorization",topic:"NumPy Mastery",tasks:[
+      {id:"3a",text:"Rewrite using matrix ops (X @ w)",tag:"code"},
+      {id:"3b",text:"Benchmark: loop vs vectorized speed",tag:"code"},
+      {id:"3c",text:"Add feature normalization (z-score)",tag:"code"},
+      {id:"3d",text:"Mini project: California Housing (1 feature)",tag:"project"},
+    ]},
+    {day:4,title:"Logistic Regression — Sigmoid & Loss",topic:"Classification",tasks:[
+      {id:"4a",text:"Understand sigmoid σ(z) and decision boundary",tag:"theory"},
+      {id:"4b",text:"Implement sigmoid(z) function",tag:"code"},
+      {id:"4c",text:"Code binary cross-entropy loss",tag:"code"},
+      {id:"4d",text:"Verify with a manual example",tag:"practice"},
+    ]},
+    {day:5,title:"Logistic Regression — Training Loop",topic:"Classification",tasks:[
+      {id:"5a",text:"Implement logistic gradient descent",tag:"code"},
+      {id:"5b",text:"Add predict() with 0.5 threshold",tag:"code"},
+      {id:"5c",text:"Compute accuracy, precision, recall",tag:"code"},
+      {id:"5d",text:"2D dataset: plot decision boundary",tag:"practice"},
+    ]},
+    {day:6,title:"Regularization — L1 & L2",topic:"Overfitting",tasks:[
+      {id:"6a",text:"Understand bias-variance tradeoff",tag:"theory"},
+      {id:"6b",text:"Add L2 regularization to cost function",tag:"code"},
+      {id:"6c",text:"Implement L1 (Lasso) penalty",tag:"code"},
+      {id:"6d",text:"Compare weights with/without regularization",tag:"practice"},
+    ]},
+    {day:7,title:"Mini Project #1 — Titanic Survival",topic:"End-to-End",tasks:[
+      {id:"7a",text:"Load & explore Titanic dataset (pandas)",tag:"project"},
+      {id:"7b",text:"Feature engineering: handle nulls, encode",tag:"project"},
+      {id:"7c",text:"Train logistic regression from scratch",tag:"project"},
+      {id:"7d",text:"Evaluate on hold-out set",tag:"project"},
+    ]},
+  ]},
+  {id:"p2",name:"Phase 2 — Tree Models",color:"#60a5fa",days:[
+    {day:8,title:"sklearn — Linear & Logistic Regression",topic:"sklearn Intro",tasks:[
+      {id:"8a",text:"Reimplement Day 1–5 using sklearn",tag:"code"},
+      {id:"8b",text:"Compare results: scratch vs sklearn",tag:"practice"},
+      {id:"8c",text:"Use Pipeline + StandardScaler",tag:"code"},
+      {id:"8d",text:"Cross-validation with cross_val_score",tag:"code"},
+    ]},
+    {day:9,title:"Evaluation Metrics Deep Dive",topic:"Model Evaluation",tasks:[
+      {id:"9a",text:"Plot confusion matrix heatmap",tag:"code"},
+      {id:"9b",text:"Compute ROC curve & AUC",tag:"code"},
+      {id:"9c",text:"Precision-recall curve",tag:"code"},
+      {id:"9d",text:"When to use which metric?",tag:"theory"},
+    ]},
+    {day:10,title:"Decision Trees — From Scratch",topic:"Tree Models",tasks:[
+      {id:"10a",text:"Understand Gini impurity & information gain",tag:"theory"},
+      {id:"10b",text:"Implement compute_gini(y)",tag:"code"},
+      {id:"10c",text:"Write best_split() function",tag:"code"},
+      {id:"10d",text:"Recursive build_tree() skeleton",tag:"code"},
+    ]},
+    {day:11,title:"Decision Trees — Complete & Prune",topic:"Tree Models",tasks:[
+      {id:"11a",text:"Finish predict() traversal",tag:"code"},
+      {id:"11b",text:"Implement max_depth stopping criterion",tag:"code"},
+      {id:"11c",text:"Visualize tree splits on 2D data",tag:"practice"},
+      {id:"11d",text:"sklearn DecisionTreeClassifier comparison",tag:"code"},
+    ]},
+    {day:12,title:"Naive Bayes & kNN",topic:"Probabilistic ML",tasks:[
+      {id:"12a",text:"Implement Gaussian Naive Bayes from scratch",tag:"code"},
+      {id:"12b",text:"Code k-Nearest Neighbors (Euclidean)",tag:"code"},
+      {id:"12c",text:"Effect of k on decision boundary",tag:"practice"},
+      {id:"12d",text:"Compare both on same dataset",tag:"practice"},
+    ]},
+    {day:13,title:"Random Forests — Bagging",topic:"Ensemble Methods",tasks:[
+      {id:"13a",text:"Understand bootstrap sampling",tag:"theory"},
+      {id:"13b",text:"Implement bootstrap_sample(X, y)",tag:"code"},
+      {id:"13c",text:"Build RandomForest using your DecisionTree",tag:"code"},
+      {id:"13d",text:"Majority voting for predictions",tag:"code"},
+    ]},
+    {day:14,title:"Mini Project #2 — House Prices",topic:"End-to-End",tasks:[
+      {id:"14a",text:"EDA: correlations, distributions",tag:"project"},
+      {id:"14b",text:"Feature selection & engineering",tag:"project"},
+      {id:"14c",text:"Train Random Forest, tune max_depth",tag:"project"},
+      {id:"14d",text:"Kaggle-style holdout evaluation",tag:"project"},
+    ]},
+  ]},
+  {id:"p3",name:"Phase 3 — Boosting & Unsupervised",color:"#f5a623",days:[
+    {day:15,title:"Gradient Boosting — Theory",topic:"Boosting",tasks:[
+      {id:"15a",text:"AdaBoost intuition: weak → strong learner",tag:"theory"},
+      {id:"15b",text:"Understand residual fitting in GBM",tag:"theory"},
+      {id:"15c",text:"Implement simple AdaBoost (3 stumps)",tag:"code"},
+      {id:"15d",text:"Compare AdaBoost vs RandomForest",tag:"practice"},
+    ]},
+    {day:16,title:"XGBoost & LightGBM",topic:"Modern Boosting",tasks:[
+      {id:"16a",text:"Install XGBoost, train DMatrix",tag:"code"},
+      {id:"16b",text:"Tune: n_estimators, max_depth, lr",tag:"code"},
+      {id:"16c",text:"Feature importance plots",tag:"code"},
+      {id:"16d",text:"LightGBM: train and compare speed",tag:"code"},
+    ]},
+    {day:17,title:"SVM — Theory & Kernel Trick",topic:"SVM",tasks:[
+      {id:"17a",text:"Understand max-margin hyperplane",tag:"theory"},
+      {id:"17b",text:"RBF vs polynomial kernels",tag:"theory"},
+      {id:"17c",text:"sklearn SVC: fit & visualize boundaries",tag:"code"},
+      {id:"17d",text:"Grid search C and gamma",tag:"code"},
+    ]},
+    {day:18,title:"Dimensionality Reduction — PCA",topic:"Unsupervised",tasks:[
+      {id:"18a",text:"Derive PCA via covariance & eigenvectors",tag:"theory"},
+      {id:"18b",text:"Implement PCA from scratch (NumPy)",tag:"code"},
+      {id:"18c",text:"2D visualization of high-dim data",tag:"code"},
+      {id:"18d",text:"Explained variance ratio plot",tag:"code"},
+    ]},
+    {day:19,title:"Clustering — K-Means",topic:"Unsupervised",tasks:[
+      {id:"19a",text:"Implement k-means from scratch",tag:"code"},
+      {id:"19b",text:"Elbow method for choosing k",tag:"code"},
+      {id:"19c",text:"DBSCAN via sklearn",tag:"code"},
+      {id:"19d",text:"Silhouette score evaluation",tag:"code"},
+    ]},
+    {day:20,title:"Mini Project #3 — Customer Segmentation",topic:"End-to-End",tasks:[
+      {id:"20a",text:"Load retail dataset, clean & scale",tag:"project"},
+      {id:"20b",text:"PCA to 2D + K-Means clustering",tag:"project"},
+      {id:"20c",text:"Profile each cluster (RFM analysis)",tag:"project"},
+      {id:"20d",text:"Present findings with matplotlib",tag:"project"},
+    ]},
+  ]},
+  {id:"p4",name:"Phase 4 — Deep Learning",color:"#a78bfa",days:[
+    {day:21,title:"Neural Networks — Perceptron",topic:"Deep Learning Intro",tasks:[
+      {id:"21a",text:"Single neuron: z=Wx+b, a=σ(z)",tag:"theory"},
+      {id:"21b",text:"Implement forward pass for 1 neuron",tag:"code"},
+      {id:"21c",text:"Update weights with gradient descent",tag:"code"},
+      {id:"21d",text:"XOR problem — why we need layers",tag:"theory"},
+    ]},
+    {day:22,title:"Neural Networks — Backpropagation",topic:"Deep Learning",tasks:[
+      {id:"22a",text:"Chain rule intuition in computation graph",tag:"theory"},
+      {id:"22b",text:"Implement 2-layer NN forward pass",tag:"code"},
+      {id:"22c",text:"Backprop: compute dL/dW, dL/db",tag:"code"},
+      {id:"22d",text:"Train on toy dataset",tag:"code"},
+    ]},
+    {day:23,title:"Neural Networks — Deep NN & Activations",topic:"Deep Learning",tasks:[
+      {id:"23a",text:"ReLU, LeakyReLU, Tanh implementations",tag:"code"},
+      {id:"23b",text:"Generalize to L-layer NN (loops)",tag:"code"},
+      {id:"23c",text:"Batch normalization theory",tag:"theory"},
+      {id:"23d",text:"Train on MNIST (flat features)",tag:"practice"},
+    ]},
+    {day:24,title:"PyTorch Introduction",topic:"Frameworks",tasks:[
+      {id:"24a",text:"Tensors, autograd, requires_grad",tag:"code"},
+      {id:"24b",text:"Rewrite Day 22 NN in PyTorch",tag:"code"},
+      {id:"24c",text:"nn.Module, optimizer, DataLoader",tag:"code"},
+      {id:"24d",text:"Train & plot loss/accuracy curves",tag:"code"},
+    ]},
+    {day:25,title:"CNN Basics",topic:"Computer Vision",tasks:[
+      {id:"25a",text:"Convolution operation intuition + manual",tag:"theory"},
+      {id:"25b",text:"Build CNN in PyTorch: Conv2d, MaxPool",tag:"code"},
+      {id:"25c",text:"Train on MNIST/CIFAR-10",tag:"code"},
+      {id:"25d",text:"Visualize learned filters",tag:"code"},
+    ]},
+    {day:26,title:"Mini Project #4 — Image Classifier",topic:"End-to-End",tasks:[
+      {id:"26a",text:"Download dataset (dogs vs cats)",tag:"project"},
+      {id:"26b",text:"Data augmentation pipeline",tag:"project"},
+      {id:"26c",text:"Train CNN, monitor val loss",tag:"project"},
+      {id:"26d",text:"Confusion matrix + wrong predictions",tag:"project"},
+    ]},
+  ]},
+  {id:"p5",name:"Phase 5 — Kaggle & Production",color:"#ff6b47",days:[
+    {day:27,title:"NLP — Text Features",topic:"NLP",tasks:[
+      {id:"27a",text:"Bag of Words, TF-IDF from scratch",tag:"code"},
+      {id:"27b",text:"Naive Bayes text classifier",tag:"code"},
+      {id:"27c",text:"Word2Vec intuition",tag:"theory"},
+      {id:"27d",text:"Sentiment analysis on IMDB",tag:"practice"},
+    ]},
+    {day:28,title:"Model Tuning & Pipelines",topic:"Production ML",tasks:[
+      {id:"28a",text:"GridSearchCV vs RandomizedSearchCV",tag:"code"},
+      {id:"28b",text:"Optuna for hyperparameter optimization",tag:"code"},
+      {id:"28c",text:"sklearn Pipeline with custom transformers",tag:"code"},
+      {id:"28d",text:"Cross-validation strategies (stratified)",tag:"code"},
+    ]},
+    {day:29,title:"Kaggle Competition Workflow",topic:"Kaggle",tasks:[
+      {id:"29a",text:"EDA template: shape, nulls, distributions",tag:"practice"},
+      {id:"29b",text:"Stacking & blending ensembles",tag:"code"},
+      {id:"29c",text:"Leakage pitfalls & time-series splits",tag:"theory"},
+      {id:"29d",text:"Feature engineering checklist",tag:"practice"},
+    ]},
+    {day:30,title:"Capstone — Full Kaggle Submission",topic:"Capstone",tasks:[
+      {id:"30a",text:"Pick a Kaggle competition (Titanic/Spaceship)",tag:"project"},
+      {id:"30b",text:"Full EDA + feature engineering",tag:"project"},
+      {id:"30c",text:"Ensemble: XGBoost + LightGBM + LogReg",tag:"project"},
+      {id:"30d",text:"Submit & document your approach",tag:"project"},
+    ]},
+  ]},
+];
+
+const LEVELS=[
+  {min:0,max:500,name:"Beginner"},
+  {min:500,max:1200,name:"Apprentice"},
+  {min:1200,max:2200,name:"Practitioner"},
+  {min:2200,max:3500,name:"Engineer"},
+  {min:3500,max:5000,name:"Expert"},
+  {min:5000,max:99999,name:"Master"},
+];
+const XPT=25,XPD=100;
+const SK='ml_v4',TK='ml_td_v4';
+let S={},td=1,prevDP={};
+
+function allDays(){return phases.flatMap(p=>p.days);}
+function load(){
+  try{S=JSON.parse(localStorage.getItem(SK)||'{}');}catch(e){S={};}
+  try{td=parseInt(localStorage.getItem(TK)||'1');}catch(e){td=1;}
+  if(!td||td<1||td>30)td=1;
+}
+function save(){
+  try{localStorage.setItem(SK,JSON.stringify(S));localStorage.setItem(TK,''+td);}catch(e){}
+}
+function dayProg(day){
+  const d=day.tasks.filter(t=>S[t.id]).length;
+  return{done:d,total:day.tasks.length,pct:Math.round(d/day.tasks.length*100)};
+}
+function getXP(){
+  let x=0;
+  allDays().forEach(d=>{
+    d.tasks.forEach(t=>{if(S[t.id])x+=XPT;});
+    if(dayProg(d).pct===100)x+=XPD;
+  });
+  return x;
+}
+function getLvl(xp){
+  for(let i=LEVELS.length-1;i>=0;i--){
+    if(xp>=LEVELS[i].min)return{...LEVELS[i],lvl:i+1,prog:Math.min((xp-LEVELS[i].min)/(LEVELS[i].max-LEVELS[i].min)*100,100)};
+  }
+  return{...LEVELS[0],lvl:1,prog:0};
+}
+function stats(){
+  let tot=0,dn=0;
+  allDays().forEach(d=>{tot+=d.tasks.length;dn+=d.tasks.filter(t=>S[t.id]).length;});
+  const cDays=allDays().filter(d=>dayProg(d).pct===100).length;
+  let streak=0;for(const d of allDays()){if(dayProg(d).pct===100)streak++;else break;}
+  return{tot,dn,left:tot-dn,cDays,streak,dLeft:allDays().filter(d=>dayProg(d).pct<100).length};
+}
+
+// CONFETTI
+function confetti(big=false){
+  const cv=document.getElementById('cfc');
+  const cx=cv.getContext('2d');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  const cols=['#00e5a0','#60a5fa','#f5a623','#a78bfa','#ff6b47','#f472b6','#7fffd4'];
+  const n=big?200:60;
+  const ps=Array.from({length:n},()=>({
+    x:Math.random()*cv.width,y:-20,vx:(Math.random()-0.5)*7,
+    vy:Math.random()*4+2,r:Math.random()*7+3,
+    col:cols[Math.floor(Math.random()*cols.length)],
+    rot:Math.random()*360,vr:(Math.random()-0.5)*10,a:1
+  }));
+  let f=0;
+  (function draw(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.1;p.rot+=p.vr;p.a-=0.007;
+      if(p.a<=0)return;
+      cx.save();cx.globalAlpha=p.a;cx.fillStyle=p.col;
+      cx.translate(p.x,p.y);cx.rotate(p.rot*Math.PI/180);
+      cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.5);cx.restore();
+    });
+    if(++f<220)requestAnimationFrame(draw);
+    else cx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+// TOAST
+let tt=null;
+function toast(xp,lbl){
+  document.getElementById('t-xp').textContent='+'+xp+' XP';
+  document.getElementById('t-lbl').textContent=lbl;
+  const el=document.getElementById('toast');
+  el.classList.add('show');clearTimeout(tt);
+  tt=setTimeout(()=>el.classList.remove('show'),2400);
+}
+
+// MODAL
+function showModal(icon,title,msg,xp){
+  document.getElementById('m-icon').textContent=icon;
+  document.getElementById('m-title').textContent=title;
+  document.getElementById('m-msg').textContent=msg;
+  document.getElementById('m-xp').textContent='+'+xp+' XP';
+  document.getElementById('modal').classList.add('show');
+  confetti(true);
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+
+// NUM CACHE
+const nc={};
+function setNum(id,v){
+  const el=document.getElementById(id);if(!el)return;
+  if(nc[id]!==v){el.textContent=v;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');nc[id]=v;}
+}
+
+// RENDER
+function render(){
+  const st=stats();
+  const xp=getXP();
+  const lv=getLvl(xp);
+  const pct=Math.round(st.dn/st.tot*100);
+  const circ=2*Math.PI*35;
+
+  document.getElementById('cFill').style.strokeDasharray=circ;
+  document.getElementById('cFill').style.strokeDashoffset=circ*(1-pct/100);
+  document.getElementById('oPct').textContent=pct+'%';
+
+  setNum('sD',st.dn);setNum('sL',st.left);setNum('sDy',st.dLeft);setNum('sSt',st.streak);
+  document.getElementById('ciD').textContent=st.dn;
+  document.getElementById('ciL').textContent=st.left;
+  document.getElementById('ciDy').textContent=st.cDays+'/30';
+  document.getElementById('ciS').textContent=st.streak;
+  document.getElementById('xpLvl').textContent='LVL '+lv.lvl+' — '+lv.name;
+  document.getElementById('xpPts').textContent=xp+' / '+lv.max+' XP';
+  document.getElementById('xpBar').style.width=lv.prog+'%';
+
+  const cp=phases.find(p=>p.days.some(d=>d.day===td));
+  if(cp){document.getElementById('hb1').textContent=cp.name.split('—')[0].trim();}
+  document.getElementById('hb2').textContent='Day '+td+' Active';
+
+  const tday=allDays().find(d=>d.day===td);
+  if(tday){
+    const tp=dayProg(tday);
+    document.getElementById('tbTitle').textContent='Day '+td+' — '+tday.title;
+    document.getElementById('tbSub').textContent=tp.done+' of '+tp.total+' tasks complete · '+
+      (tp.pct===100?'All done! Hit Next Day to advance.':((tp.total-tp.done)+' task'+(tp.total-tp.done!==1?'s':'')+' remaining'));
+  }
+
+  // heatmap
+  let hh='';
+  allDays().forEach(d=>{
+    const p=dayProg(d);
+    const isT=d.day===td,isDn=p.pct===100,isPt=p.done>0&&!isDn;
+    const cls=isDn?'hm-done':(isT?'hm-today':(isPt?'hm-partial':'hm-empty'));
+    hh+=`<div class="hm-cell ${cls}"><span class="hm-tt">Day ${d.day}: ${p.done}/${p.total}</span></div>`;
+  });
+  document.getElementById('heatmap').innerHTML=hh;
+
+  // phase nav
+  let ph='';
+  phases.forEach(p=>{
+    const dn=p.days.filter(d=>dayProg(d).pct===100).length;
+    const pp=Math.round(dn/p.days.length*100);
+    ph+=`<a class="pnav-item" onclick="scrollToPhase('${p.id}')">
+      <div class="pnav-dot" style="background:${p.color}"></div>
+      <span class="pnav-name">${p.name}</span>
+      <span class="pnav-pct" style="color:${p.color}">${pp}%</span>
+    </a>`;
+  });
+  document.getElementById('phaseNav').innerHTML=ph;
+
+  // course
+  let html='';
+  phases.forEach(ph=>{
+    const dn=ph.days.filter(d=>dayProg(d).pct===100).length;
+    const pp=Math.round(dn/ph.days.length*100);
+    html+=`<div class="phase-section" id="${ph.id}">
+      <div class="phase-header">
+        <div class="ph-dot" style="background:${ph.color}"></div>
+        <div class="ph-name">${ph.name}</div>
+        <div class="ph-bar-wrap"><div class="ph-bar" style="width:${pp}%;background:${ph.color}"></div></div>
+        <div class="ph-pct" style="color:${ph.color}">${pp}%</div>
+      </div>`;
+    ph.days.forEach(day=>{
+      const pr=dayProg(day);
+      const isT=day.day===td,isLk=day.day>td+1,isDn=pr.pct===100;
+      let cc='day-card';
+      if(isT&&!isDn)cc+=' is-today';
+      if(isDn)cc+=' is-done';
+      if(isLk)cc+=' is-locked';
+      if(isT)cc+=' open';
+      let pc='p-open',pt='open';
+      if(isDn){pc='p-done';pt='✓ done';}
+      else if(isT){pc='p-today';pt='● today';}
+      else if(isLk){pc='p-lock';pt='🔒';}
+      const sc=isDn?'var(--g)':(isT?'var(--am)':ph.color);
+      html+=`<div class="${cc}" id="day-${day.day}">
+        <div class="pstripe"><div class="pstripe-fill" style="width:${pr.pct}%;background:${sc}"></div></div>
+        <div class="day-hdr" onclick="toggleDay(${day.day})">
+          <div class="dnbadge">D${day.day}</div>
+          <div class="dtw"><strong>${day.title}</strong><em>${day.topic}</em></div>
+          <div class="day-meta">
+            <span class="dpct ${isDn?'lit':''}">${pr.pct}%</span>
+            <span class="pill ${pc}">${pt}</span>
+            <svg class="chevron" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 7,9 12,4"/></svg>
+          </div>
+        </div>
+        <div class="day-body"><div class="day-body-in"><ul class="task-list">`;
+      day.tasks.forEach(t=>{
+        const ck=!!S[t.id];
+        html+=`<li class="task-item${ck?' done-item':''}" onclick="doTask('${t.id}',${day.day})">
+          <div class="chkbox${ck?' on':''}"></div>
+          <span class="task-txt${ck?' x':''}">${t.text}</span>
+          <span class="ttag tt-${t.tag}">${t.tag}</span>
+        </li>`;
+      });
+      html+=`</ul>`;
+      if(isDn)html+=`<div class="done-banner">✦ Day complete! +${XPT*pr.total+XPD} XP earned</div>`;
+      html+=`</div></div></div>`;
+    });
+    html+=`</div>`;
+  });
+  document.getElementById('courseContainer').innerHTML=html;
+}
+
+function doTask(id,dayNum){
+  const was=!!S[id];
+  S[id]=!was;save();
+  const day=allDays().find(d=>d.day===dayNum);
+  const pr=dayProg(day);
+  const justDone=pr.pct===100&&!prevDP[dayNum];
+  prevDP[dayNum]=pr.pct===100;
+  if(!was){
+    toast(XPT,'task complete');
+    confetti(false);
+    const card=document.getElementById('day-'+dayNum);
+    if(card){card.classList.add('gf');setTimeout(()=>card.classList.remove('gf'),600);}
+  }
+  render();
+  if(justDone){
+    const msgs=[
+      {icon:'🧠',title:'Day Crushed!',msg:'Every task on Day '+dayNum+' done. Your ML brain is levelling up.'},
+      {icon:'⚡',title:'On a Roll!',msg:'Day '+dayNum+' complete. Consistency like this is what separates pros from dreamers.'},
+      {icon:'🚀',title:'Momentum!',msg:'Day '+dayNum+' in the bag. You\'re building real engineering intuition now.'},
+      {icon:'🔥',title:'Fire Streak!',msg:'Day '+dayNum+' — done. The compound effect of daily practice is quietly compounding.'},
+      {icon:'💡',title:'Breakthrough!',msg:'Day '+dayNum+' finished. This is exactly how ML engineers are made.'},
+    ];
+    const m=msgs[Math.floor(Math.random()*msgs.length)];
+    setTimeout(()=>showModal(m.icon,m.title,m.msg,XPT*pr.total+XPD),600);
+  }
+}
+
+function toggleDay(n){
+  const c=document.getElementById('day-'+n);
+  if(c)c.classList.toggle('open');
+}
+function scrollToPhase(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function jumpToday(){
+  const el=document.getElementById('day-'+td);
+  if(el){
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.add('open');
+    setTimeout(()=>{el.classList.add('gf');setTimeout(()=>el.classList.remove('gf'),700);},350);
+  }
+}
+function advanceDay(){
+  if(td<30){td++;save();render();setTimeout(jumpToday,100);}
+}
+function resetAll(){
+  if(confirm('Reset ALL progress? This cannot be undone.')){
+    S={};td=1;prevDP={};save();render();
+  }
+}
+
+load();
+allDays().forEach(d=>{prevDP[d.day]=dayProg(d).pct===100;});
+render();
+window.addEventListener('resize',()=>{const c=document.getElementById('cfc');c.width=innerWidth;c.height=innerHeight;});
+</script>
+</body>
+</html>
